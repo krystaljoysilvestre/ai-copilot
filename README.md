@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Copilot
+
+A Copilot-style AI assistant web app with a sidebar chat UI featuring real-time streaming responses. Built to look and feel like a modern SaaS productivity tool.
+
+## Features
+
+- **Streaming chat** — AI responses appear token-by-token in real time
+- **Conversation history** — full message context sent with each request
+- **Quick actions** — Summarize, Explain, and Improve buttons with predefined prompts
+- **Dashboard layout** — main content area with a toggleable right sidebar
+- **Clean UX** — auto-resizing input, auto-scroll, loading dots, error handling
+- **Responsive** — sidebar hides on smaller screens
+
+## Tech Stack
+
+- [Next.js](https://nextjs.org) (App Router)
+- TypeScript
+- Tailwind CSS
+- OpenAI API (streaming chat completions)
 
 ## Getting Started
 
-First, run the development server:
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Add your OpenAI API key
+
+Create a `.env.local` file in the project root:
+
+```
+OPENAI_API_KEY=your-openai-api-key-here
+```
+
+Get a key from [platform.openai.com/api-keys](https://platform.openai.com/api-keys).
+
+### 3. Run the dev server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/
+│   ├── api/chat/route.ts            # Streaming OpenAI API route
+│   ├── globals.css
+│   ├── layout.tsx                   # Root layout with metadata
+│   └── page.tsx                     # Dashboard + sidebar toggle
+├── components/
+│   ├── chat/
+│   │   ├── ChatInput.tsx            # Auto-resizing textarea + send
+│   │   ├── ChatSidebar.tsx          # Chat state + streaming fetch
+│   │   ├── MessageBubble.tsx        # User/assistant message bubble
+│   │   ├── MessageList.tsx          # Scrollable list + empty state
+│   │   └── QuickActions.tsx         # Summarize / Explain / Improve
+│   └── Dashboard.tsx                # Placeholder dashboard content
+└── lib/
+    └── types.ts                     # Shared TypeScript types
+```
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy to [Vercel](https://vercel.com) and add `OPENAI_API_KEY` as an environment variable in your project settings.
